@@ -2,15 +2,22 @@ import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
-import { movies, genres, getFeaturedMovie } from "../data/movies";
+import { useMoviesContext } from "../contexts/MoviesContext";
 import MovieCard from "../components/movie/MovieCard";
 import { newSletterSchema, type NewSletterSchema } from "../Schemas/newsletter";
 
 const HomePage = () => {
-  const featured = getFeaturedMovie();
-  const [activeGenre, setActiveGenre] = useState("Todos");
-  const popular = movies.slice(1, 4);
+  const { movies, loading, error } = useMoviesContext();
+  const [activeGenre, setActiveGenre] = useState<string>("Todos");
   const [subscribed, setSubscribed] = useState(false);
+
+  const featured = movies.find((movie) => movie.featured);
+  const popular = movies.slice(1, 4);
+
+  const genres = useMemo(
+    () => ["Todos", ...new Set(movies.flatMap((movie) => movie.genre))],
+    [movies],
+  );
 
   const {
     register,
@@ -30,7 +37,19 @@ const HomePage = () => {
   const nowShowing = useMemo(() => {
     if (activeGenre === "Todos") return movies;
     return movies.filter((movie) => movie.genre.includes(activeGenre));
-  }, [activeGenre]);
+  }, [activeGenre, movies]);
+
+  if (loading) {
+    return <p className="text-gray-300 px-6 py-12">Carregando filmes...</p>;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-red-400 px-6 py-12">
+        {error}
+      </p>
+    );
+  }
 
   if (!featured) {
     return (
@@ -57,7 +76,9 @@ const HomePage = () => {
           <h1 className="text-4xl sm:text-5xl font-bold mb-3 text-white">
             {featured.title}
           </h1>
-          <p className="text-gray-300 max-w-xl mb-6">{featured.tagline}</p>
+          <p className="text-gray-300 max-w-xl mb-6 line-clamp-3">
+            {featured.description}
+          </p>
           <div className="flex gap-3 mb-6">
             <Link
               to={`/movie/${featured.id}`}

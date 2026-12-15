@@ -8,24 +8,27 @@ import CheckoutPage from "./pages/CheckoutPage";
 import ConfirmationPage from "./pages/ConfirmationPage";
 import { BookingProvider } from "./contexts/BookingContext";
 import NotFoundPage from "./pages/NotFoundPage";
+import { MoviesProvider } from "./contexts/MoviesContext";
 
 function App() {
   return (
     <BrowserRouter>
-      <BookingProvider>
-        <Navbar />
-        <main className="pt-16">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/movie/:id" element={<MoviePage />} />
-            <Route path="/snacks" element={<SnacksPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/confirmation" element={<ConfirmationPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </main>
-        <Footer />
-      </BookingProvider>
+      <MoviesProvider>
+        <BookingProvider>
+          <Navbar />
+          <main className="pt-16">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/movie/:id" element={<MoviePage />} />
+              <Route path="/snacks" element={<SnacksPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/confirmation" element={<ConfirmationPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </BookingProvider>
+      </MoviesProvider>
     </BrowserRouter>
   );
 }

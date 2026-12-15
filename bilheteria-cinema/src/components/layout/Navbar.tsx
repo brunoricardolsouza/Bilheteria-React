@@ -3,7 +3,7 @@ import { useState, type ChangeEvent, type FocusEvent } from "react";
 import Logo from "./Logo";
 import { useDebounce } from "../../hooks/useDebounce";
 import { useMemo } from "react";
-import { movies } from "../../data/movies";
+import { useMoviesContext } from "../../contexts/MoviesContext";
 
 interface NavItem {
   label: string;
@@ -19,6 +19,7 @@ const NAV_LINKS: NavItem[] = [
 const Navbar = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const { movies } = useMoviesContext();
 
   const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
@@ -32,7 +33,7 @@ const Navbar = () => {
     return movies
       .filter((movie) => movie.title.toLowerCase().includes(term))
       .slice(0, 5);
-  }, [debouncedSearchTerm]);
+  }, [debouncedSearchTerm, movies]);
 
   const handleSearchBlur = (e: FocusEvent<HTMLDivElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget)) {

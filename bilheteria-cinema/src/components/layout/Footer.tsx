@@ -93,6 +93,18 @@ const Footer = () => {
           </a>
         </div>
       </div>
+      <p className="text-xs text-gray-500 mt-6">
+        This product uses the TMDB API but is not endorsed or certified by{" "}
+        <a
+          href="https://www.themoviedb.org"
+          target="_blank"
+          rel="noreferrer"
+          className="underline hover:text-white"
+        >
+          TMDB
+        </a>
+        .
+      </p>
     </footer>
   );
 };

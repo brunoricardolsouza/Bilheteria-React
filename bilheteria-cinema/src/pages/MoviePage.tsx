@@ -1,22 +1,31 @@
 import { useParams } from "react-router-dom";
-import { getMovieById } from "../data/movies";
-import type { Session, ShowTime } from "../data/movies";
+import { useMoviesContext } from "../contexts/MoviesContext";
+import type { Movie, Session, ShowTime } from "../data/movies";
 import { useMemo, useState } from "react";
 import { useBooking } from "../contexts/BookingContext";
 import { useNavigate } from "react-router-dom";
 import { calculateTicketsTotal, formatSeatsList } from "../utils/ticket";
 import { useLocalStorage } from "../hooks/useLocalStorage";
+import { todateString } from "../utils/sessions";
 
-const MoviePage = () => {
-  const { id } = useParams<{ id: string }>();
-  const movie = id ? getMovieById(id) : undefined;
-
-  const [selectedSession, setSelectedSession] = useLocalStorage<Session | null>(
-    `movie_${id}_selectedSession`,
-    movie ? movie.sessions[0] : null,
+const MovieDetails = ({ movie }: { movie: Movie }) => {
+  const [storedSession, setSelectedSession] = useLocalStorage<Session | null>(
+    `movie_${movie.id}_selectedSession`,
+    null,
   );
-  const [selectedShowTime, setSelectedShowTime] =
-    useLocalStorage<ShowTime | null>(`movie_${id}_selectedShowTime`, null);
+  const [storedShowTime, setSelectedShowTime] =
+    useLocalStorage<ShowTime | null>(
+      `movie_${movie.id}_selectedShowTime`,
+      null,
+    );
+
+  const selectedSession =
+    movie.sessions.find((s) => s.date === storedSession?.date) ??
+    movie.sessions[0];
+
+  const selectedShowTime =
+    selectedSession.times.find((t) => t.time === storedShowTime?.time) ?? null;
+
   const { selectedSeats, toggleSeat, setMovieSelection, clearSeats } =
     useBooking();
   const [pendingSeatId, setPendingSeatId] = useState<string | null>(null);
@@ -32,8 +41,7 @@ const MoviePage = () => {
       .toLocaleDateString("en-US", { weekday: "short" })
       .toUpperCase();
 
-    const isToday = dateStr === new Date().toISOString().split("T")[0];
-
+    const isToday = dateStr === todateString(new Date());
     return { day, month, label: isToday ? "TODAY" : weekday };
   };
 
@@ -65,10 +73,6 @@ const MoviePage = () => {
     setMovieSelection(movie, selectedSession, selectedShowTime);
     navigate("/snacks");
   };
-
-  if (!movie) {
-    return <p className="text-white px-6 py-12">Filme não encontrado!</p>;
-  }
 
   const handleSeatClick = (seatId: string) => {
     const alredySelected = selectedSeats.some((seat) => seat.seatId === seatId);
@@ -243,8 +247,8 @@ const MoviePage = () => {
                   key={seatId}
                   disabled={isReserved}
                   onClick={() => handleSeatClick(seatId)}
-                  arial-label={`Assento ${seatId}, ${seatStatusLabel}`}
-                  arial-pressed={!!selectedSeat}
+                  aria-label={`Assento ${seatId}, ${seatStatusLabel}`}
+                  aria-pressed={!!selectedSeat}
                   className={`w-6 h-6 rounded ${seatColor}`}
                 />
               );
@@ -335,6 +339,31 @@ const MoviePage = () => {
       </div>
     </div>
   );
+};
+
+const MoviePage = () => {
+  const { id } = useParams<{ id: string }>();
+  const { movies, loading, error } = useMoviesContext();
+
+  if (loading) {
+    return <p className="text-gray-300 px-6 py-12">Carregando filme...</p>;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-red-400 px-6 py-12">
+        {error}
+      </p>
+    );
+  }
+
+  const movie = movies.find((item) => item.id === Number(id));
+
+  if (!movie) {
+    return <p className="text-white px-6 py-12">Filme não encontrado!</p>;
+  }
+
+  return <MovieDetails key={movie.id} movie={movie} />;
 };
 
 export default MoviePage;
