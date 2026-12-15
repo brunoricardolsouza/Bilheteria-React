@@ -61,11 +61,11 @@ const HomePage = () => {
 
   return (
     <div>
-      <section className="relative h-[540px] flex items-end">
+      <section className="relative h-[540px] lg:h-[680px] flex items-end">
         <img
           src={featured.backdrop}
           alt={featured.title}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-linear-to-t from-gray-950 via-gray-950/70 to-transparent" />
 
@@ -127,7 +127,7 @@ const HomePage = () => {
             </button>
           ))}
         </div>
-        <div className="flex gap-4 overflow-x-auto pb-2">
+        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-dark">
           {nowShowing.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}

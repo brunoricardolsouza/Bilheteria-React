@@ -77,7 +77,7 @@ function toMovie(
       ? `${IMAGE_URL}/w500${movie.poster_path}`
       : "https://placehold.co/400x600?text=Sem+Poster",
     backdrop: movie.backdrop_path
-      ? `${IMAGE_URL}/w780${movie.backdrop_path}`
+      ? `${IMAGE_URL}/w1280${movie.backdrop_path}`
       : "https://placehold.co/1400x600?text=Sem+Imagem",
     sessions: generateSessions(movie.id),
   };

@@ -3,3 +3,8 @@
 body {
   @apply bg-gray-950 text-white;
 }
+
+@utility scrollbar-dark {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 transparent;
+}
