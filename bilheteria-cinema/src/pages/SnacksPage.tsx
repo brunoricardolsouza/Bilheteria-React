@@ -1,25 +1,47 @@
 import { useBooking } from "../contexts/BookingContext";
 import { useMemo, useState } from "react";
-import { snacks, snackCategories } from "../data/snacks";
 import { useNavigate } from "react-router-dom";
+import { useSnacks } from "../hooks/useSnacks";
 
 const SnacksPage = () => {
+  const { snacks, loading, error } = useSnacks();
   const [activeCategory, setActiveCategory] = useState("Todos");
   const { selectedSnacks, updateSnackQuantity } = useBooking();
+
+  const categories = useMemo(
+    () => ["Todos", ...new Set(snacks.map((snack) => snack.category))],
+    [snacks],
+  );
 
   const filteredSnacks = useMemo(() => {
     if (activeCategory === "Todos") return snacks;
     return snacks.filter((snack) => snack.category === activeCategory);
-  }, [activeCategory]);
+  }, [snacks, activeCategory]);
 
   const snacksSubtotal = selectedSnacks.reduce(
     (total, item) => total + item.snack.price * item.quantity,
     0,
   );
+
   const bookingFee = snacksSubtotal > 0 ? 2.5 : 0;
   const orderTotal = snacksSubtotal + bookingFee;
 
   const navigate = useNavigate();
+
+  if (loading) {
+    return (
+      <p className="px-6 py-8 text-gray-300">
+        Carregando cardápio de snacks...
+      </p>
+    );
+  }
+  if (error) {
+    return (
+      <p role="alert" className="px-6 py-8 text-red-400">
+        {error}
+      </p>
+    );
+  }
 
   return (
     <div className="px-6 py-8">
@@ -28,7 +50,7 @@ const SnacksPage = () => {
         Elevate your cinematic experience with our premium selection.
       </p>
       <div className="flex flex-wrap gap-2 mb-6">
-        {snackCategories.map((category) => (
+        {categories.map((category) => (
           <button
             key={category}
             onClick={() => setActiveCategory(category)}
