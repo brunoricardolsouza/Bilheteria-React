@@ -323,6 +323,22 @@ const CheckoutPage = () => {
           <h3 className="font-semibold text-sm mb-4">Order Total</h3>
           <div className="flex flex-col gap-2 text-sm">
             <div className="flex justify-between text-gray-400">
+              <span>Tickets ({selectedSeats.length})</span>
+              <span>R$ {ticketsTotal.toFixed(2)}</span>
+            </div>
+            {snacksSubtotal > 0 && (
+              <div className="flex justify-between text-gray-400">
+                <span>Concessions</span>
+                <span>R$ {snacksSubtotal.toFixed(2)}</span>
+              </div>
+            )}
+            {discountAmount > 0 && (
+              <div className="flex justify-between text-green-400">
+                <span>Discount</span>
+                <span>- R$ {discountAmount.toFixed(2)}</span>
+              </div>
+            )}
+            <div className="flex justify-between text-gray-400">
               <span>Subtotal</span>
               <span>R$ {subtotal.toFixed(2)}</span>
             </div>
