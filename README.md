@@ -119,6 +119,7 @@ npm run dev
 
 - Os **filmes** vêm do TMDB. **Sessões, horários e assentos reservados** são simulados localmente, pois não existem em APIs públicas de filmes.
 - O **cardápio de snacks** é um JSON estático que simula uma API.
+- As fotos da bomboniere são do [Pexels](https://www.pexels.com) e do [Unsplash](https://unsplash.com).
 
 ---
 
