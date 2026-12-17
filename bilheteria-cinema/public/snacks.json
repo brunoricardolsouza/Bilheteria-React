@@ -6,7 +6,7 @@
     "price": 32.5,
     "description": "Nossa pipoca amanteigada exclusiva, temperada com sal especial da casa.",
     "badge": "Mais Vendido",
-    "image": "https://placehold.co/400x300?text=Pipoca+Jumbo+Cinema"
+    "image": "/images/snacks/pipoca-jumbo.webp"
   },
   {
     "id": 2,
@@ -15,7 +15,7 @@
     "price": 58,
     "description": "Pipoca grande, 2 refrigerantes médios e 1 caixa de chocolate.",
     "badge": "Economia 20%",
-    "image": "https://placehold.co/400x300?text=Combo+Director's+Cut"
+    "image": "/images/snacks/combo-directors-cut.webp"
   },
   {
     "id": 3,
@@ -24,7 +24,7 @@
     "price": 18.5,
     "description": "Refrigerante gelado em copo gigante. Refil grátis incluído.",
     "badge": null,
-    "image": "https://placehold.co/400x300?text=Refrigerante+Fountain+XL"
+    "image": "/images/snacks/refrigerante-xl.webp"
   },
   {
     "id": 4,
@@ -33,16 +33,16 @@
     "price": 42,
     "description": "Seleção premium de chocolates artesanais e clássicos do cinema.",
     "badge": null,
-    "image": "https://placehold.co/400x300?text=Caixa+Gourmet+Selection"
+    "image": "/images/snacks/caixa-gourmet.webp"
   },
   {
     "id": 5,
     "name": "Choc-Top Signature",
     "category": "Snacks",
     "price": 24.5,
-    "description": "Sorvete de baunilha coberto com chocolate belga amargo artesanal.",
+    "description": "Sorvete de chocolate coberto com chocolate belga amargo artesanal.",
     "badge": "Economia 15%",
-    "image": "https://placehold.co/400x300?text=Choc-Top+Signature"
+    "image": "/images/snacks/choc-top.webp"
   },
   {
     "id": 6,
@@ -51,7 +51,7 @@
     "price": 38,
     "description": "Nachos crocantes com molho de queijo, jalapeños e guacamole da casa.",
     "badge": null,
-    "image": "https://placehold.co/400x300?text=Nachos+Loaded"
+    "image": "/images/snacks/nachos.webp"
   },
   {
     "id": 7,
@@ -60,7 +60,7 @@
     "price": 28,
     "description": "Pipoca com cobertura de caramelo belga e flor de sal.",
     "badge": null,
-    "image": "https://placehold.co/400x300?text=Pipoca+Caramel+Premium"
+    "image": "/images/snacks/pipoca-caramelo.webp"
   },
   {
     "id": 8,
@@ -69,6 +69,6 @@
     "price": 9,
     "description": "Água mineral gelada.",
     "badge": null,
-    "image": "https://placehold.co/400x300?text=Água+Mineral+500ml"
+    "image": "/images/snacks/agua-mineral.webp"
   }
 ]
