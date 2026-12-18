@@ -22,6 +22,8 @@ interface BookingContextType {
   customerData: CustomerData | null;
   setCustomerData: (data: CustomerData) => void;
   resetBooking: () => void;
+  orderTotal: number | null;
+  setOrderTotal: (total: number) => void;
 
   setMovieSelection: (
     movie: Movie,
@@ -55,6 +57,10 @@ export const BookingProvider = ({ children }: { children: ReactNode }) => {
   >("booking_selectedSnacks", []);
   const [customerData, setCustomerData] = useLocalStorage<CustomerData | null>(
     "booking_customerData",
+    null,
+  );
+  const [orderTotal, setOrderTotal] = useLocalStorage<number | null>(
+    "booking_orderTotal",
     null,
   );
 
@@ -104,6 +110,7 @@ export const BookingProvider = ({ children }: { children: ReactNode }) => {
     setSelectedSeats([]);
     setSelectedSnacks([]);
     setCustomerData(null);
+    setOrderTotal(null);
   };
 
   const clearSeats = () => {
@@ -125,6 +132,8 @@ export const BookingProvider = ({ children }: { children: ReactNode }) => {
         setCustomerData,
         resetBooking,
         clearSeats,
+        orderTotal,
+        setOrderTotal,
       }}
     >
       {children}

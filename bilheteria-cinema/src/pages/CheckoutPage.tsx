@@ -39,6 +39,7 @@ const CheckoutPage = () => {
     selectedSeats,
     selectedSnacks,
     setCustomerData,
+    setOrderTotal,
   } = useBooking();
 
   const navigate = useNavigate();
@@ -71,6 +72,7 @@ const CheckoutPage = () => {
 
   const onSubmit = (data: CheckoutSchema) => {
     setCustomerData({ name: data.name, email: data.email });
+    setOrderTotal(orderTotal);
     navigate("/confirmation");
   };
 

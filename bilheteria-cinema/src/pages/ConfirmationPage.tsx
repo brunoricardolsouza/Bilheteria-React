@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useBooking } from "../contexts/BookingContext";
 import { useEffect } from "react";
-import { calculateTicketsTotal, formatSeatsList } from "../utils/ticket";
+import { formatSeatsList } from "../utils/ticket";
 import { clearLocalStorageByPrefix } from "../hooks/useLocalStorage";
 
 const ConfirmationPage = () => {
@@ -12,6 +12,8 @@ const ConfirmationPage = () => {
     selectedSeats,
     resetBooking,
     customerData,
+    selectedSnacks,
+    orderTotal,
   } = useBooking();
 
   const navigate = useNavigate();
@@ -21,17 +23,25 @@ const ConfirmationPage = () => {
       !selectedMovie ||
       !selectedSession ||
       !selectedShowTime ||
-      !customerData
+      !customerData ||
+      orderTotal === null
     ) {
       navigate("/");
     }
-  }, [selectedMovie, selectedSession, selectedShowTime, customerData]);
+  }, [
+    selectedMovie,
+    selectedSession,
+    selectedShowTime,
+    customerData,
+    orderTotal,
+  ]);
 
   if (
     !selectedMovie ||
     !selectedSession ||
     !selectedShowTime ||
-    !customerData
+    !customerData ||
+    orderTotal === null
   ) {
     return null;
   }
@@ -109,15 +119,21 @@ const ConfirmationPage = () => {
               <p className="text-gray-200">{formatSeatsList(selectedSeats)}</p>
             </div>
             <div>
-              <p className="text-gray-500 mb-1">Total Price</p>
+              <p className="text-gray-500 mb-1">Total Paid</p>
               <p className="text-gray-200 font-bold">
-                R${" "}
-                {calculateTicketsTotal(
-                  selectedSeats,
-                  selectedShowTime.price,
-                ).toFixed(2)}
+                R$ {orderTotal.toFixed(2)}
               </p>
             </div>
+            {selectedSnacks.length > 0 && (
+              <div className="col-span-2">
+                <p className="text-gray-500 mb-1">Snacks</p>
+                {selectedSnacks.map((item) => (
+                  <p key={item.snack.id} className="text-gray-200">
+                    {item.quantity}x {item.snack.name}
+                  </p>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         <div className="bg-black-950 flex flex-col items-center justify-center p-4 border-tsm:border-t-0 sm:border-l border-dashed border-gray-700">
